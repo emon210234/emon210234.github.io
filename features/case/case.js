@@ -59,7 +59,7 @@ const CASES = [
     name: "Red Light, Green Light",
     kind: "Vision game, Python",
     when: "2024",
-    role: "Microcontrollers Lab project",
+    role: "Solo project, Microcontrollers Lab",
     stack: "Python, OpenCV, MediaPipe, pygame, Arduino Uno, Raspberry Pi",
     lead: "Move on green, freeze on red: the camera catches you if you move. It started as a lab robot with an Arduino and a Raspberry Pi camera. The Pi couldn't run the vision code, so the game moved to a laptop.",
     did: [
