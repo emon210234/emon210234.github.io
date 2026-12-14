@@ -1,0 +1,31 @@
+/* <site-work>: the "Selected work" list. */
+site-work { display: block; max-width: var(--page-width); margin: 0 auto; padding: 14vh var(--gutter); overflow-x: clip; /* the 24px slide must never cause sideways scroll */ }
+site-work h2 { margin: 0 0 20px; font-size: 15px; font-weight: 500; color: var(--ash); }
+site-work ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+site-work li { border-bottom: 1px solid var(--line); }
+site-work .row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 24px; padding: 22px 0; text-decoration: none; }
+site-work .t {
+  position: relative; justify-self: start; /* shrink to the name so the cut line matches its width */
+  font: 900 clamp(28px, 3.2vw, 48px)/1 var(--font-display); text-transform: uppercase; opacity: .8;
+  transition: transform .35s cubic-bezier(.7, 0, .2, 1), opacity .35s;
+}
+site-work .t::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--blood-hi);
+  transform-origin: left; transform: rotate(1.5deg) scaleX(0); transition: transform .35s cubic-bezier(.7, 0, .2, 1);
+}
+site-work .k { color: var(--ash); font-size: 15px; text-align: right; }
+
+site-work a.row:hover .t, site-work a.row:focus-visible .t { transform: translateX(24px); opacity: 1; }
+site-work a.row:hover .t::after, site-work a.row:focus-visible .t::after { transform: rotate(1.5deg) scaleX(1); }
+
+@media (max-width: 800px) {
+  site-work { padding: 10vh var(--gutter); }
+  site-work .row { grid-template-columns: 1fr; gap: 6px; }
+  site-work .k { text-align: left; transition: transform .35s cubic-bezier(.7, 0, .2, 1); }
+  /* stacked: the kind slides with the name so they stay left-aligned */
+  site-work a.row:hover .k, site-work a.row:focus-visible .k { transform: translateX(24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  site-work .t, site-work .t::after, site-work .k { transition: none; }
+  site-work a.row:hover .t, site-work a.row:focus-visible .t, site-work a.row:hover .k, site-work a.row:focus-visible .k { transform: none; }
+}

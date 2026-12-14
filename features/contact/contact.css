@@ -1,0 +1,38 @@
+site-contact { display: block; }
+site-contact footer {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 14vh var(--gutter) 10vh;
+  border-top: 1px solid var(--line);
+}
+site-contact h2 {
+  margin: 0 0 var(--space-3);
+  font: 900 clamp(40px, 6vw, 88px)/1 var(--font-display);
+  text-transform: uppercase;
+}
+site-contact a { text-decoration: none; text-underline-offset: 6px; }
+site-contact a:hover,
+site-contact a:focus-visible { text-decoration: underline; }
+site-contact .email {
+  font-weight: 500;
+  font-size: 24px;
+  color: var(--bone);
+  overflow-wrap: anywhere; /* the address is one long word; keeps 360px phones from scrolling sideways */
+}
+site-contact .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+site-contact .links a { opacity: .8; }
+site-contact .links a:hover,
+site-contact .links a:focus-visible { opacity: 1; }
+site-contact .fine {
+  margin: var(--space-4) 0 0;
+  color: var(--ash);
+  font-size: 15px;
+}

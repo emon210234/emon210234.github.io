@@ -1,0 +1,39 @@
+/* <site-hero> */
+site-hero { display: block; }
+site-hero header { position: relative; height: 100vh; min-height: 600px; padding: 0 var(--gutter) 9vh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+site-hero .field { position: absolute; inset: 0; background: var(--blood) var(--noise); clip-path: polygon(0 0,100% 0,100% 48%,0 82%); }
+
+site-hero .name { position: relative; width: max-content; max-width: 100%; margin: 0; font: 900 clamp(84px,17vw,260px)/.8 var(--font-display); letter-spacing: -.01em; text-transform: uppercase; }
+site-hero .name span { display: block; }
+site-hero .name .cut { position: absolute; inset: 0; }
+site-hero .name .top { clip-path: polygon(0 0,100% 0,100% 40%,0 64%); }
+/* final cut state; the load animation slides into it, and reduced motion just shows it */
+site-hero .name .bottom { clip-path: polygon(0 64%,100% 40%,100% 100%,0 100%); transform: translate(14px,-5px); }
+site-hero .name svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; clip-path: inset(0 -10% 0 0); }
+site-hero .name line { stroke: var(--bone); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+/* positioned so the absolute red field never paints over the text */
+site-hero .lede { position: relative; display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-top: 40px; }
+site-hero .lede p { margin: 0; max-width: 30ch; font-size: 22px; line-height: 1.35; }
+site-hero .lede small { color: var(--ash); font-size: 15px; }
+
+@media (max-width: 800px) {
+  site-hero header { padding-bottom: 8vh; }
+  site-hero .lede { flex-direction: column; align-items: start; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* clip-path inset, not stroke-dasharray: dashes with non-scaling-stroke render broken in Edge */
+  site-hero .name svg { animation: hero-draw .4s .1s cubic-bezier(.7,0,.3,1) both; }
+  site-hero .name .bottom { animation: hero-slide .3s .45s cubic-bezier(.2,.9,.2,1) both; }
+  @keyframes hero-draw { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 -10% 0 0) } }
+  @keyframes hero-slide { from { transform: none } }
+
+  @supports (animation-timeline: scroll()) {
+    site-hero .field { animation: hero-open linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    /* scroll drift uses `translate` so it stacks on the load `transform` */
+    site-hero .name .bottom { animation: hero-slide .3s .45s cubic-bezier(.2,.9,.2,1) both, hero-apart linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 90vh; }
+    @keyframes hero-open { to { clip-path: polygon(0 0,100% 0,100% 0,0 8%) } }
+    @keyframes hero-apart { to { translate: 60px -14px } }
+  }
+}

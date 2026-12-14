@@ -1,0 +1,61 @@
+/* <site-navbar> styles. Every selector starts with site-navbar. */
+site-navbar {
+  display: block;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  background: var(--black) var(--noise);
+  border-bottom: 1px solid var(--line);
+}
+/* see-through over the hero, solid once the page scrolls (Chromium; other browsers keep it solid) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    site-navbar { animation: navbar-solid linear both; animation-timeline: scroll(root); animation-range: 0 120px; }
+    @keyframes navbar-solid { from { background-color: transparent; background-image: none; border-bottom-color: transparent; } }
+  }
+}
+site-navbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: 22px var(--gutter);
+}
+site-navbar .brand {
+  font-family: var(--font-display); /* longhands, not the font shorthand, so line-height inherits the body's 1.65 like the mockup */
+  font-weight: 900;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  text-decoration: none;
+}
+site-navbar ul {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+site-navbar ul a { opacity: .8; text-decoration: none; text-underline-offset: 6px; }
+site-navbar ul a:hover,
+site-navbar ul a:focus-visible { opacity: 1; text-decoration: underline; }
+site-navbar .toggle {
+  display: none;
+  background: none;
+  color: var(--bone);
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  site-navbar nav { padding: 18px var(--gutter); }
+  site-navbar .toggle { display: block; }
+  site-navbar ul { display: none; flex-direction: column; gap: var(--space-1); width: 100%; font-size: 18px; padding-bottom: var(--space-1); }
+  site-navbar .toggle[aria-expanded="true"] + ul { display: flex; }
+  site-navbar:has(.toggle[aria-expanded="true"]) { animation: none; } /* an open menu always gets a solid backdrop */
+}

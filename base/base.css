@@ -1,0 +1,32 @@
+/* Shared by every feature: the Slash design tokens and page-wide basics.
+   The rules behind these values are in design/PRINCIPLES.md. */
+:root {
+  --black: #050505;                        /* page */
+  --tile: #141111;                         /* raised surfaces */
+  --blood: #6b0f12;                        /* the one red thing per screen */
+  --blood-hi: #a3262a;                     /* red edges and accents on red */
+  --bone: #e7dfd2;                         /* text, cut lines */
+  --ash: rgba(231, 223, 210, .62);         /* secondary text */
+  --line: rgba(231, 223, 210, .18);        /* dividers */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+
+  --font-display: "Big Shoulders Display", Impact, sans-serif;   /* weight 900, uppercase, one line max */
+  --font-body: "Geist", system-ui, sans-serif;
+
+  --cut-sm: 26px;                          /* tile corner */
+  --cut-lg: 70px;                          /* big tile, or a tile on hover */
+  --gutter: 48px;                          /* page side padding; 20px on phones */
+  --page-width: 1280px;
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 3rem;
+}
+@media (max-width: 800px) { :root { --gutter: 20px; } }
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 5.5rem; } /* keeps section headings from hiding under the fixed navbar */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--black) var(--noise); color: var(--bone); font: 18px/1.65 var(--font-body); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
