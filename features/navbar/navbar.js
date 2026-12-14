@@ -8,12 +8,13 @@ const NAV_LINKS = [
 
 customElements.define('site-navbar', class extends HTMLElement {
   connectedCallback() {
+    const home = this.getAttribute('home') ?? '';
     this.innerHTML = `
       <nav aria-label="Main">
-        <a class="brand" href="#top">Emon Hossain</a>
+        <a class="brand" href="${home}#top">Emon Hossain</a>
         <button class="toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
         <ul id="nav-links">
-          ${NAV_LINKS.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join('')}
+          ${NAV_LINKS.map(([label, href]) => `<li><a href="${home}${href}">${label}</a></li>`).join('')}
         </ul>
       </nav>`;
     const toggle = this.querySelector('.toggle');

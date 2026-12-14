@@ -1,0 +1,53 @@
+/* <site-case>: the case-study page body */
+site-case { display: block; max-width: var(--page-width); margin: 0 auto; padding: 18vh var(--gutter) 14vh; }
+@media (max-width: 800px) { site-case { padding-top: max(10vh, 110px); } } /* clears the fixed navbar on short screens */
+
+site-case .back, site-case .kind, site-case dt, site-case h2, site-case .note, site-case .next p { font-size: 15px; color: var(--ash); }
+site-case .back { margin: 0 0 var(--space-4); }
+site-case .back a { text-decoration: none; }
+site-case .back a:hover, site-case .back a:focus-visible { text-decoration: underline; }
+site-case .kind { margin: 0 0 var(--space-1); }
+
+/* the tilted cut drops up to ~31px at full width, so the gap grows with the viewport */
+site-case h1 { margin: 0 0 calc(var(--space-4) + min(2vw, var(--space-3))); font: 900 clamp(56px, 9vw, 144px)/.9 var(--font-display); text-transform: uppercase; overflow-wrap: anywhere; }
+site-case h1 span { position: relative; }
+/* an absolute box inside a wrapped inline runs from its first line's start to its last line's end, so this cut is as long as the last line */
+site-case h1 span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.06em; height: 2px; background: var(--blood-hi); transform: rotate(1.5deg); transform-origin: left center; }
+
+site-case .lead { margin: 0 0 var(--space-4); max-width: 60ch; font-size: 22px; overflow-wrap: anywhere; }
+@media (max-width: 640px) { site-case .lead { font-size: 18px; } }
+
+site-case .links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+site-case .links a { --c: 14px; position: relative; display: inline-block; padding: .75em 1.6em .75em 1.2em; font-size: 15px; font-weight: 500; text-decoration: none; box-shadow: inset 0 0 0 1px var(--bone); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
+site-case .links li:first-child a { background: var(--bone); color: var(--black); }
+/* the clip hides the box-shadow along the cut, so this draws the outline's diagonal */
+site-case .links a::after { content: ""; position: absolute; inset: 0; background: var(--bone); clip-path: polygon(calc(100% - var(--c)) 100%, 100% calc(100% - var(--c)), 100% calc(100% - var(--c) - 1.5px), calc(100% - var(--c) - 1.5px) 100%); }
+site-case .links a:hover, site-case .links a:focus-visible { --c: 22px; }
+/* clip-path would clip the link's own outline, so the focus ring sits on the list item */
+site-case .links a:focus-visible { outline: none; }
+site-case .links li:has(a:focus-visible) { outline: 2px solid var(--bone); outline-offset: 3px; }
+
+site-case img { --cut: var(--cut-lg); display: block; width: 100%; height: auto; margin: 0 0 var(--space-4); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%); }
+@media (max-width: 800px) { site-case img { --cut: var(--cut-sm); } }
+
+site-case .details { display: grid; gap: var(--space-4); margin: 0 0 var(--space-4); }
+@media (min-width: 900px) { site-case .details { grid-template-columns: 1fr 2fr; } }
+site-case dl { margin: 0; }
+site-case dd { margin: 0 0 var(--space-2); font-size: 18px; }
+site-case h2 { margin: 0 0 var(--space-2); font-weight: 500; }
+site-case .details ul { margin: 0; padding-left: 1.2em; }
+site-case .details li + li { margin-top: var(--space-1); }
+site-case .note { margin: var(--space-3) 0 0; }
+
+site-case .next { border-top: 1px solid var(--line); padding-top: var(--space-4); }
+site-case .next p { margin: 0 0 var(--space-1); }
+/* the max-width leaves room for the 24px slide, so it never causes sideways scroll */
+site-case .next a { position: relative; display: inline-block; max-width: calc(100% - 24px); font: 900 clamp(28px, 3.2vw, 48px)/1 var(--font-display); text-transform: uppercase; text-decoration: none; }
+site-case .next a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--bone); transform: scaleX(0); transform-origin: left; }
+site-case .next a:hover::after, site-case .next a:focus-visible::after { transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  site-case .links a, site-case .links a::after { transition: clip-path .25s; }
+  site-case .next a, site-case .next a::after { transition: transform .35s cubic-bezier(.7, 0, .2, 1); }
+  site-case .next a:hover, site-case .next a:focus-visible { transform: translateX(24px); }
+}

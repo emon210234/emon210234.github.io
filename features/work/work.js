@@ -1,10 +1,13 @@
 // <site-work>: the "Selected work" list.
 const WORK = [
   ['CamoXpert', 'Research, first author', 'https://github.com/emon210234/camoxpert'],
-  ['Core-banking bots', 'RPA, two banks', null], // client work, not public
-  ['Okta SCIM lab', 'Identity, Python', 'https://github.com/emon210234/okta-scim-lab'],
-  ['Red Light, Green Light', 'Robot, OpenCV', null],
-  ['Graveland', 'Game jam, Unreal', 'https://muntaseer-sazid.itch.io/graveland-a-knightmare-abyss'],
+  ['Core-banking bots', 'RPA, two banks', 'project.html?p=core-banking'],
+  ['Okta SCIM lab', 'Identity, Python', 'project.html?p=okta-scim-lab'],
+  ['C++ lexer', 'Compiler, Python', 'project.html?p=cpp-lexer'],
+  ['Red Light, Green Light', 'Vision game, Python', 'project.html?p=red-light'],
+  ['ProductivityCraft', 'Desktop app, Java', 'project.html?p=productivitycraft'],
+  ['Landing pages', 'Front-end, five pages', 'project.html?p=landing-pages'],
+  ['Graveland', 'Game jam, Unreal', 'project.html?p=graveland'],
 ];
 
 customElements.define('site-work', class extends HTMLElement {
